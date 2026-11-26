@@ -1,0 +1,12 @@
+/* TC Dettenhausen - Web Design Tokens | draft v1.0 */
+:root {
+  --tcd-court-green: #0B5D43; --tcd-court-green-rgb: 11, 93, 67;
+  --tcd-deep-green: #063C2C; --tcd-deep-green-rgb: 6, 60, 44;
+  --tcd-lime: #C9F24A; --tcd-lime-rgb: 201, 242, 74;
+  --tcd-clay: #D86A44; --tcd-clay-rgb: 216, 106, 68;
+  --tcd-ink: #17332A; --tcd-ink-rgb: 23, 51, 42;
+  --tcd-mist: #EAF2EC; --tcd-mist-rgb: 234, 242, 236;
+  --tcd-white: #FFFFFF; --tcd-stone: #68756F; --tcd-danger: #B42318; --tcd-success: #087443;
+  --font-display: "Barlow Condensed", "Arial Narrow", Arial, sans-serif;
+  --font-body: Inter, Arial, Helvetica, sans-serif;
+}

@@ -1,0 +1,376 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8" />
+    <title>TC Dettenhausen · Designleitfaden</title>
+    <style>
+      @page {
+        size: A4;
+        margin: 0;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        font:
+          15px/1.5 Arial,
+          sans-serif;
+        color: #17332a;
+      }
+      .page {
+        width: 210mm;
+        height: 297mm;
+        padding: 20mm;
+        position: relative;
+        page-break-after: always;
+        overflow: hidden;
+      }
+      .green {
+        background: #0b5d43;
+        color: white;
+      }
+      h1,
+      h2,
+      h3 {
+        line-height: 1.05;
+        margin: 0 0 16px;
+      }
+      h1 {
+        font-size: 57px;
+      }
+      h2 {
+        font-size: 39px;
+      }
+      h3 {
+        font-size: 21px;
+      }
+      p {
+        margin: 0 0 16px;
+      }
+      .tag {
+        font-size: 12px;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        font-weight: bold;
+        color: #0b5d43;
+        margin-bottom: 16px;
+      }
+      .green .tag {
+        color: #c9f24a;
+      }
+      .foot {
+        position: absolute;
+        bottom: 12mm;
+        left: 20mm;
+        font-size: 11px;
+        opacity: 0.7;
+      }
+      .row {
+        display: flex;
+        gap: 20px;
+      }
+      .col {
+        flex: 1;
+      }
+      .box {
+        background: #eaf2ec;
+        padding: 20px;
+        border-radius: 12px;
+      }
+      .swatches {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 10px;
+      }
+      .swatch {
+        height: 115px;
+        padding: 12px;
+        display: flex;
+        flex-direction: column;
+        justify-content: end;
+        font-size: 12px;
+      }
+      .swatch b {
+        font-size: 16px;
+      }
+      .logo {
+        width: 180px;
+      }
+      .sample {
+        width: 100%;
+        border: 1px solid #d1dfd5;
+      }
+      .caption {
+        font-size: 12px;
+        margin-top: 8px;
+      }
+      .rule {
+        height: 4px;
+        width: 80px;
+        background: #c9f24a;
+        margin: 25px 0;
+      }
+      table {
+        border-collapse: collapse;
+        width: 100%;
+        font-size: 13px;
+      }
+      td,
+      th {
+        padding: 8px;
+        border-bottom: 1px solid #d1dfd5;
+        text-align: left;
+      }
+      img {
+        max-width: 100%;
+      }
+    </style>
+  </head>
+  <body>
+    <section class="page green">
+      <div class="tag">Entwurf zur Vorstandsabstimmung · November 2026</div>
+      <img
+        class="logo"
+        src="assets/logo-original-weiss.svg"
+        alt="TC Dettenhausen Logo"
+      />
+      <div style="margin-top: 80px">
+        <h1>Tennis.<br />Team.<br />Dettenhausen.</h1>
+        <div class="rule"></div>
+        <p style="font-size: 21px; max-width: 450px">
+          Ein visueller Rahmen für unseren Tennisclub im Schönbuch.
+        </p>
+      </div>
+      <div class="foot">TC Dettenhausen · Corporate Design · 01</div>
+    </section>
+    <section class="page">
+      <div class="tag">01 · Identität</div>
+      <h2>Vertraut.<br />Offen. Sportlich.</h2>
+      <p>
+        Das bekannte TCD-Monogramm bleibt das Herzstück. Dunkles Grün verbindet
+        den Verein mit seiner Umgebung; ein helles Ballgrün bringt Bewegung und
+        Jugend in den Auftritt.
+      </p>
+      <div class="row" style="margin-top: 36px">
+        <div class="col box">
+          <h3>Unser Ton</h3>
+          <p>
+            Persönlich, klar und einladend. Wir sprechen Anfänger, Familien,
+            Mannschaften und langjährige Mitglieder gleichermaßen an.
+          </p>
+        </div>
+        <div class="col box">
+          <h3>Unser Bild</h3>
+          <p>
+            Echte Menschen, Sandplatz, Vereinsleben und die Landschaft des
+            Schönbuchs. Natürliches Licht und lebendige Momente statt gestellter
+            Posen.
+          </p>
+        </div>
+      </div>
+      <div style="margin-top: 55px">
+        <h3>Grafisches Motiv</h3>
+        <p>
+          Der Kreis mit den beiden gegenläufigen Bögen ist eine abstrahierte
+          Tennisballnaht. Er ist ein ergänzendes Hintergrundmotiv und kein
+          zweites Vereinslogo.
+        </p>
+      </div>
+      <div class="foot">Entwurf · 02</div>
+    </section>
+    <section class="page">
+      <div class="tag">02 · Logo</div>
+      <h2>Das Vereinszeichen.</h2>
+      <div class="row" style="align-items: center; margin: 45px 0">
+        <div class="col">
+          <img
+            style="width: 220px"
+            src="assets/logo-original-nachzeichnung.svg"
+            alt="Grünes Logo"
+          />
+          <p class="caption">Grün auf hellem Hintergrund</p>
+        </div>
+        <div class="col" style="background: #0b5d43; padding: 24px">
+          <img
+            style="width: 220px"
+            src="assets/logo-original-weiss.svg"
+            alt="Weißes Logo"
+          />
+          <p class="caption" style="color: white">
+            Weiß auf dunklem Hintergrund
+          </p>
+        </div>
+      </div>
+      <div class="row">
+        <div class="col">
+          <h3>Verwendung</h3>
+          <p>
+            Die Nachzeichnung bewahrt das historische Monogramm und den Rahmen.
+            Farben und Zwischenräume sind transparent. Nicht verzerren, drehen
+            oder mit Schatten versehen.
+          </p>
+        </div>
+        <div class="col">
+          <h3>Schutzraum & Größe</h3>
+          <p>
+            Rundum mindestens ein Zehntel der Logobreite freihalten. Vorläufige
+            Mindestbreite: 32 mm im Druck beziehungsweise 120 px digital.
+            Kleinere Größen vor Produktion prüfen.
+          </p>
+        </div>
+      </div>
+      <p style="margin-top: 30px; font-size: 12px">
+        Die Vektorisierung basiert auf einem Screenshot und ist eine manuelle
+        Annäherung. Eine Originaldatei würde eine genauere Reinzeichnung
+        ermöglichen.
+      </p>
+      <div class="foot">Entwurf · 03</div>
+    </section>
+    <section class="page">
+      <div class="tag">03 · Farbe & Schrift</div>
+      <h2>Natürlich klar.</h2>
+      <div class="swatches">
+        <div class="swatch" style="background: #0b5d43; color: white">
+          <b>Platzgrün</b>#0B5D43 · 11/93/67<br />CMYK 88/0/28/64
+        </div>
+        <div class="swatch" style="background: #063c2c; color: white">
+          <b>Tiefgrün</b>#063C2C · 6/60/44<br />CMYK 90/0/27/76
+        </div>
+        <div class="swatch" style="background: #c9f24a">
+          <b>Ballgrün</b>#C9F24A · 201/242/74<br />CMYK 17/0/69/5
+        </div>
+        <div class="swatch" style="background: #d86a44">
+          <b>Sandrot</b>#D86A44 · 216/106/68<br />CMYK 0/51/69/15
+        </div>
+        <div class="swatch" style="background: #17332a; color: white">
+          <b>Tintenwald</b>#17332A · 23/51/42<br />CMYK 55/0/18/80
+        </div>
+        <div class="swatch" style="background: #eaf2ec">
+          <b>Nebel</b>#EAF2EC · 234/242/236<br />CMYK 3/0/2/5
+        </div>
+      </div>
+      <p class="caption">
+        CMYK-Werte sind rechnerische Richtwerte; für den Druck anhand von Profil
+        und Papier abstimmen.
+      </p>
+      <h3 style="margin-top: 30px">Typografie</h3>
+      <p>
+        <b>Barlow Condensed 600–800</b> für Überschriften;
+        <b>Inter 400–700</b> für Texte und Formulare. Beide stehen unter der SIL
+        Open Font License 1.1. Fallback: Arial Narrow bzw. Arial, Helvetica,
+        sans-serif. Schriftdateien sind nicht enthalten.
+      </p>
+      <table>
+        <tr>
+          <th>Element</th>
+          <th>Desktop / Mobil</th>
+          <th>Zeilenhöhe</th>
+        </tr>
+        <tr>
+          <td>H1</td>
+          <td>64 / 44 px</td>
+          <td>1,0</td>
+        </tr>
+        <tr>
+          <td>H2</td>
+          <td>44 / 34 px</td>
+          <td>1,1</td>
+        </tr>
+        <tr>
+          <td>Fließtext</td>
+          <td>18 / 17 px</td>
+          <td>1,55</td>
+        </tr>
+        <tr>
+          <td>Formulare</td>
+          <td>16 / 16 px</td>
+          <td>1,4</td>
+        </tr>
+      </table>
+      <div class="foot">Entwurf · 04</div>
+    </section>
+    <section class="page">
+      <div class="tag">04 · Digital</div>
+      <h2>Website & Anfrage.</h2>
+      <div class="row">
+        <div class="col">
+          <img
+            class="sample"
+            src="applications/homepage-concept.svg"
+            alt="Startseitenentwurf"
+          />
+          <p class="caption">
+            <b>Startseite.</b> Der direkte Einstieg verbindet Vereinsgefühl mit
+            schnellen Wegen zu Jugend, Training und Buchung.
+          </p>
+        </div>
+        <div class="col">
+          <img
+            class="sample"
+            src="applications/clubheim-anfrage.svg"
+            alt="Clubheim-Anfrage"
+          />
+          <p class="caption">
+            <b>Clubheim-Anfrage.</b> Eine klare Formularstruktur mit sichtbaren
+            Beschriftungen und eindeutiger Aktion.
+          </p>
+        </div>
+      </div>
+      <div class="row" style="margin-top: 30px">
+        <div class="col box">
+          <h3>Bedienung</h3>
+          <p>
+            Schaltflächen mindestens 44 px hoch. Links unterstreichen, Fokus
+            sichtbar markieren. Fehlermeldungen immer zusätzlich als Text
+            anzeigen.
+          </p>
+        </div>
+        <div class="col box">
+          <h3>Kontrast</h3>
+          <p>
+            Weiß auf Platzgrün sowie Tintenwald auf Weiß sind für Fließtext
+            vorgesehen. Ballgrün ist Akzentfläche, keine Textfarbe auf Weiß.
+            Finale Zustände vor Umsetzung messen.
+          </p>
+        </div>
+      </div>
+      <div class="foot">Entwurf · 05</div>
+    </section>
+    <section class="page">
+      <div class="tag">05 · Kommunikation</div>
+      <h2>Vom Feed an den Zaun.</h2>
+      <div class="row">
+        <div class="col">
+          <img
+            class="sample"
+            src="applications/social-post.svg"
+            alt="Social Media Entwurf"
+          />
+          <p class="caption">
+            <b>Social Media.</b> Ein Thema, eine klare Aussage und ein leicht
+            erkennbarer nächster Schritt.
+          </p>
+        </div>
+        <div class="col">
+          <img
+            class="sample"
+            style="width: 75%"
+            src="applications/aushang.svg"
+            alt="Aushang Entwurf"
+          />
+          <p class="caption">
+            <b>Aushang.</b> Große Überschrift und wenige Informationen. Der
+            QR-Platzhalter muss vor Druck ersetzt werden.
+          </p>
+        </div>
+      </div>
+      <p style="margin-top: 25px">
+        Termine und Angebote in den Beispielen sind Platzhalter. Vereinsfotos
+        nur mit passenden Nutzungsrechten verwenden. Alle SVG-, HTML- und
+        CSS-Dateien bleiben editierbar.
+      </p>
+      <div class="foot">Entwurf · 06</div>
+    </section>
+  </body>
+</html>

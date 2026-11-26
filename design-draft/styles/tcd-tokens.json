@@ -1,0 +1,58 @@
+{
+  "brand": "TC Dettenhausen",
+  "version": "Entwurf 1.0",
+  "fonts": {
+    "display": {
+      "family": "Barlow Condensed",
+      "weights": [600, 700, 800],
+      "license": "SIL Open Font License 1.1",
+      "fallback": "Arial Narrow, Arial, sans-serif"
+    },
+    "body": {
+      "family": "Inter",
+      "weights": [400, 500, 600, 700],
+      "license": "SIL Open Font License 1.1",
+      "fallback": "Arial, Helvetica, sans-serif"
+    }
+  },
+  "colors": {
+    "courtGreen": {
+      "hex": "#0B5D43",
+      "rgb": "11, 93, 67",
+      "cmyk": "88, 0, 28, 64"
+    },
+    "deepGreen": {
+      "hex": "#063C2C",
+      "rgb": "6, 60, 44",
+      "cmyk": "90, 0, 27, 76"
+    },
+    "lime": { "hex": "#C9F24A", "rgb": "201, 242, 74", "cmyk": "17, 0, 69, 5" },
+    "clay": {
+      "hex": "#D86A44",
+      "rgb": "216, 106, 68",
+      "cmyk": "0, 51, 69, 15"
+    },
+    "ink": { "hex": "#17332A", "rgb": "23, 51, 42", "cmyk": "55, 0, 18, 80" },
+    "mist": { "hex": "#EAF2EC", "rgb": "234, 242, 236", "cmyk": "3, 0, 2, 5" },
+    "white": { "hex": "#FFFFFF", "rgb": "255, 255, 255", "cmyk": "0, 0, 0, 0" },
+    "danger": {
+      "hex": "#B42318",
+      "rgb": "180, 35, 24",
+      "cmyk": "0, 81, 87, 29"
+    },
+    "success": {
+      "hex": "#087443",
+      "rgb": "8, 116, 67",
+      "cmyk": "93, 0, 42, 55"
+    }
+  },
+  "accessibility": {
+    "aaPairs": [
+      "Ink on white: 13.1:1",
+      "White on court green: 7.8:1",
+      "Deep green on lime: 10.9:1",
+      "White on danger: 6.7:1"
+    ],
+    "note": "Lime is only an accent, not body text on white."
+  }
+}
