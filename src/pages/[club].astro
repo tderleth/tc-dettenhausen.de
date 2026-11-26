@@ -1,0 +1,143 @@
+---
+import Layout from "../layouts/Layout.astro";
+import pages from "../data/club-pages.json";
+import * as cheerio from "cheerio";
+export function getStaticPaths() {
+  return pages.map((page) => ({
+    params: { club: page.slug },
+    props: { page },
+  }));
+}
+const { page } = Astro.props;
+const $ = cheerio.load(page.html, null, false);
+// Some legacy pages mark full paragraphs as headings. Repair their semantics
+// without changing the original words or links.
+$("h1, h2, h3, h4").each((_, element) => {
+  const heading = $(element);
+  const text = heading.text().replace(/\s+/g, " ").trim();
+  if (!text && !heading.find("img").length) {
+    heading.remove();
+  } else if (
+    text.length > 100 ||
+    (page.slug === "news" && text.length >= 50 && /[.!?]$/.test(text))
+  ) {
+    element.tagName = "p";
+  }
+});
+$("p").each((_, element) => {
+  const paragraph = $(element);
+  if (
+    !paragraph.text().replace(/\s|\u00a0/g, "") &&
+    !paragraph.find("img, a[href]").length
+  )
+    paragraph.remove();
+});
+const featureSlugs = ["clubheim", "jugend", "tennisanlage"];
+let featureImage = null;
+let featureText = "";
+if (featureSlugs.includes(page.slug)) {
+  const img = $("img").first();
+  if (img.length) {
+    featureImage = {
+      src: img.attr("src"),
+      alt: img.attr("alt") || `Einblick: ${page.title}`,
+    };
+    if (page.slug !== "tennisanlage") img.remove();
+    const intro = $("p")
+      .filter((_, el) => $(el).text().trim().length > 40)
+      .first();
+    if (intro.length) {
+      featureText = $.html(intro);
+      intro.remove();
+    }
+  }
+}
+// The source galleries contain one image in each direct child. Keep every image
+// and turn each group into a keyboard-accessible, horizontally scrolling gallery.
+$("div").each((_, element) => {
+  const container = $(element);
+  const children = container.children("div");
+  if (children.length < 2 || children.length !== container.children().length)
+    return;
+  if (
+    !children.toArray().every((child) => {
+      const caption = $(child).text().trim();
+      return (
+        $(child).find("img").length === 1 &&
+        (!caption || /^(DSC|IMG|TT\d|Plakat|\d)/i.test(caption))
+      );
+    })
+  )
+    return;
+  const images = children
+    .toArray()
+    .map((child) => $(child).find("img").first().clone());
+  const gallery = $(
+    '<div class="photo-gallery" role="region" aria-label="Bildergalerie"></div>',
+  );
+  const heading = $(
+    '<div class="gallery-header"><span>Einblicke in den Verein</span><div><button type="button" data-gallery-prev aria-label="Vorherige Bilder">←</button><button type="button" data-gallery-next aria-label="Weitere Bilder">→</button></div></div>',
+  );
+  const track = $(
+    '<div class="gallery-track" tabindex="0" aria-label="Bilder, horizontal scrollbar"></div>',
+  );
+  for (const image of images) {
+    if (
+      !image.attr("alt") ||
+      /^(IMG_|DSC|\d|[a-f0-9]{8}-)/i.test(image.attr("alt"))
+    )
+      image.attr("alt", `Vereinsfoto: ${page.title}`);
+    track.append($('<div class="gallery-slide"></div>').append(image));
+  }
+  gallery.append(heading, track);
+  container.replaceWith(gallery);
+});
+const content = $.html();
+---
+
+<Layout title={page.title}>
+  <section class="page-head">
+    <div class="wrap">
+      <p class="eyebrow">TC Dettenhausen · Vereinsinformationen</p>
+      <h1>{page.title}</h1>
+      <p>Informationen aus dem Vereinsleben.</p>
+    </div>
+  </section>
+  <section class="wrap source-section">
+    {featureImage && (
+      <div class="source-feature">
+        <img src={featureImage.src} alt={featureImage.alt} />
+        <div>
+          <p class="eyebrow">Einblicke beim TCD</p>
+          <h2>{page.title}</h2>
+          {featureText && <div set:html={featureText} />}
+        </div>
+      </div>
+    )}
+    <div class="source-content" set:html={content} />
+    <p class="check">
+      Inhalte aus der Vereinswebsite übernommen. Stand und Vollständigkeit vor
+      Veröffentlichung prüfen; eingebettete Funktionen sind gegebenenfalls nur
+      über die Originalseite verfügbar.
+    </p>
+    <a class="underlined" href={page.source}>
+      Originalseite und Dokumente öffnen ↗
+    </a>
+  </section>
+</Layout>
+<script>
+  document.querySelectorAll(".photo-gallery").forEach((gallery) => {
+    const track = gallery.querySelector(".gallery-track");
+    if (!(track instanceof HTMLElement)) return;
+    gallery
+      .querySelector("[data-gallery-prev]")
+      ?.addEventListener("click", () =>
+        track.scrollBy({ left: -track.clientWidth * 0.8, behavior: "smooth" }),
+      );
+    gallery
+      .querySelector("[data-gallery-next]")
+      ?.addEventListener("click", () =>
+        track.scrollBy({ left: track.clientWidth * 0.8, behavior: "smooth" }),
+      );
+  });
+</script>

@@ -1,7 +1,200 @@
 ---
-import '../styles/site.css';
-import logo from '../../design-draft/assets/logo-original-weiss.svg';
-const { title = 'TC Dettenhausen' } = Astro.props;
-const links = [['Training & Jugend','/training/'],['Mitgliedschaft','/mitgliedschaft/'],['Anlage & Clubheim','/anlage/'],['Aktuelles','/aktuelles/'],['Kontakt','/kontakt/']];
+import "../styles/site.css";
+import logo from "../../design-draft/assets/logo-original-weiss.svg";
+const { title = "TC Dettenhausen" } = Astro.props;
+const groups = [
+  {
+    title: "Verein",
+    links: [
+      ["Über uns", "/verein/"],
+      ["Vorstand", "/vorstand/"],
+      ["Clubheim", "/clubheim/"],
+      ["Sponsoren & Partner", "/sponsoren/"],
+      ["Vereinsmagazin", "/vereinsmagazin/"],
+    ],
+  },
+  {
+    title: "Tennis",
+    links: [
+      ["Mannschaften", "/mannschaften/"],
+      ["Kids Cup", "/kids-cup/"],
+      ["Damen 60", "/damen-60/"],
+      ["Spielen & Trainieren", "/spielen-trainieren/"],
+      ["Training & Jugend", "/training/"],
+      ["Jugendarbeit", "/jugend/"],
+      ["Trainerteam", "/trainerteam/"],
+      ["Anlage & Clubheim", "/anlage/"],
+      ["Tennisanlage", "/tennisanlage/"],
+      ["Tennishalle", "/halle/"],
+    ],
+  },
+  {
+    title: "Mitgliedschaft",
+    links: [
+      ["Mitglied werden", "/mitgliedschaft/"],
+      ["Beiträge & Bedingungen", "/beitraege/"],
+    ],
+  },
+  {
+    title: "Aktuelles",
+    links: [
+      ["Aktuelles", "/aktuelles/"],
+      ["Alle News", "/news/"],
+      ["Termine", "/termine/"],
+    ],
+  },
+  {
+    title: "Kontakt",
+    links: [
+      ["Kontakt", "/kontakt/"],
+      ["Anfahrt", "/anfahrt/"],
+      ["Bankverbindung", "/bankverbindung/"],
+      ["Kontaktformular", "/kontaktformular/"],
+    ],
+  },
+];
 ---
-<!doctype html><html lang="de"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><meta name="description" content="Tennis und Vereinsleben beim TC Dettenhausen im Schönbuch."/><title>{title} · TC Dettenhausen</title></head><body><a class="skip" href="#inhalt">Zum Inhalt</a><header><div class="nav"><a class="brand" href="/"><img src={logo.src} alt=""/><span>TC<br/><b>DETTENHAUSEN</b></span></a><details><summary>Menü <span>☰</span></summary><nav aria-label="Hauptnavigation">{links.map(([text,url])=><a href={url} aria-current={Astro.url.pathname === url ? 'page' : undefined}>{text}</a>)}<a class="nav-cta" href="https://www.toims.net/tcdettenhausen/">Platz buchen ↗</a></nav></details></div></header><main id="inhalt"><slot/></main><footer><div class="footer"><div><img src={logo.src} alt="TC Dettenhausen"/><p>Tennis. Team.<br/>Dettenhausen.</p></div><div><b>Entdecken</b><a href="/training/">Training & Jugend</a><a href="/mitgliedschaft/">Mitglied werden</a><a href="/anlage/">Anlage & Clubheim</a></div><div><b>Kontakt</b><p>Pfrondorfer Straße 80<br/>72135 Dettenhausen</p><a href="mailto:info@tc-dettenhausen.de">info@tc-dettenhausen.de</a><a href="tel:+49715763981">07157 63981</a></div><div><b>Mehr vom Verein</b><a href="http://www.tc-dettenhausen.de/Mannschaften/">Mannschaften ↗</a><a href="http://www.tc-dettenhausen.de/Impressum/">Impressum ↗</a><a href="http://www.tc-dettenhausen.de/datenschutzerklaerung/">Datenschutz ↗</a></div></div><div class="footer-bottom">TC Dettenhausen · Prototyp <span>Vereinsangaben vor Veröffentlichung prüfen</span></div></footer><nav class="mobile-bar" aria-label="Schnellzugriff"><a href="https://www.toims.net/tcdettenhausen/"><i>↗</i>Platz buchen</a><a href="/training/"><i>⌁</i>Training</a><a href="/mitgliedschaft/"><i>＋</i>Mitglied werden</a></nav></body></html>
+
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Tennis und Vereinsleben beim TC Dettenhausen im Schönbuch."
+    />
+    <title>{title} · TC Dettenhausen</title>
+  </head>
+  <body>
+    <a class="skip" href="#inhalt">
+      Zum Inhalt
+    </a>
+    <header>
+      <div class="nav">
+        <a class="brand" href="/">
+          <img src={logo.src} alt="" />
+          <span>
+            TC
+            <br />
+            <b>DETTENHAUSEN</b>
+          </span>
+        </a>
+        <nav class="desktop-nav" aria-label="Hauptnavigation">
+          {groups.map((group) => (
+            <details class="nav-group">
+              <summary>
+                {group.title}
+                <svg class="nav-chevron" aria-hidden="true" viewBox="0 0 12 12">
+                  <path
+                    d="m2.5 4.5 3.5 3 3.5-3"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.5"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </summary>
+              <div class="submenu">
+                {group.links.map(([label, href]) => (
+                  <a
+                    href={href}
+                    aria-current={
+                      Astro.url.pathname === href ? "page" : undefined
+                    }
+                  >
+                    {label}
+                  </a>
+                ))}
+              </div>
+            </details>
+          ))}
+          <a class="nav-cta" href="https://www.toims.net/tcdettenhausen/">
+            Platz buchen ↗
+          </a>
+        </nav>
+        <details class="mobile-menu">
+          <summary>
+            Menü <span aria-hidden="true">☰</span>
+          </summary>
+          <nav aria-label="Mobile Navigation">
+            {groups.map((group) => (
+              <div>
+                <strong>{group.title}</strong>
+                {group.links.map(([label, href]) => (
+                  <a
+                    href={href}
+                    aria-current={
+                      Astro.url.pathname === href ? "page" : undefined
+                    }
+                  >
+                    {label}
+                  </a>
+                ))}
+              </div>
+            ))}
+            <a class="nav-cta" href="https://www.toims.net/tcdettenhausen/">
+              Platz buchen ↗
+            </a>
+          </nav>
+        </details>
+      </div>
+    </header>
+    <main id="inhalt">
+      <slot />
+    </main>
+    <footer>
+      <div class="footer">
+        <div>
+          <img src={logo.src} alt="TC Dettenhausen" />
+          <p>
+            Tennis. Team.
+            <br />
+            Dettenhausen.
+          </p>
+        </div>
+        <div>
+          <b>Entdecken</b>
+          <a href="/training/">Training & Jugend</a>
+          <a href="/mitgliedschaft/">Mitglied werden</a>
+          <a href="/anlage/">Anlage & Clubheim</a>
+          <a href="/mannschaften/">Mannschaften</a>
+        </div>
+        <div>
+          <b>Kontakt</b>
+          <p>
+            Pfrondorfer Straße 80
+            <br />
+            72135 Dettenhausen
+          </p>
+          <a href="mailto:info@tc-dettenhausen.de">info@tc-dettenhausen.de</a>
+          <a href="tel:+49715763981">07157 63981</a>
+        </div>
+        <div>
+          <b>Mehr vom Verein</b>
+          <a href="/termine/">Termine</a>
+          <a href="http://www.tc-dettenhausen.de/Impressum/">Impressum ↗</a>
+          <a href="http://www.tc-dettenhausen.de/datenschutzerklaerung/">
+            Datenschutz ↗
+          </a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        TC Dettenhausen · Prototyp{" "}
+        <span>Vereinsangaben vor Veröffentlichung prüfen</span>
+      </div>
+    </footer>
+    <nav class="mobile-bar" aria-label="Schnellzugriff">
+      <a href="https://www.toims.net/tcdettenhausen/">
+        <i>↗</i>Platz buchen
+      </a>
+      <a href="/training/">
+        <i>⌁</i>Training
+      </a>
+      <a href="/mitgliedschaft/">
+        <i>＋</i>Mitglied werden
+      </a>
+    </nav>
+  </body>
+</html>
