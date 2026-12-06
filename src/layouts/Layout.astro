@@ -2,6 +2,7 @@
 import "../styles/site.css";
 import logo from "../../design-draft/assets/logo-original-weiss.svg";
 const { title = "TC Dettenhausen" } = Astro.props;
+const searchUrl = `${import.meta.env.BASE_URL.replace(/\/$/, "")}/suche/`;
 const groups = [
   {
     title: "Verein",
@@ -110,6 +111,12 @@ const groups = [
               </div>
             </details>
           ))}
+          <a
+            href={searchUrl}
+            aria-current={Astro.url.pathname === searchUrl ? "page" : undefined}
+          >
+            Suche
+          </a>
           <a class="nav-cta" href="https://www.toims.net/tcdettenhausen/">
             Platz buchen ↗
           </a>
@@ -119,6 +126,14 @@ const groups = [
             Menü <span aria-hidden="true">☰</span>
           </summary>
           <nav aria-label="Mobile Navigation">
+            <a
+              href={searchUrl}
+              aria-current={
+                Astro.url.pathname === searchUrl ? "page" : undefined
+              }
+            >
+              Suche
+            </a>
             {groups.map((group) => (
               <div>
                 <strong>{group.title}</strong>

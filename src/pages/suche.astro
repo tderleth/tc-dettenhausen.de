@@ -1,0 +1,137 @@
+---
+import Layout from "../layouts/Layout.astro";
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, "");
+---
+
+<Layout title="Suche">
+  <section class="page-head">
+    <div class="wrap">
+      <h1>Website durchsuchen</h1>
+    </div>
+  </section>
+  <section class="wrap search-section" aria-label="Website-Suche">
+    <form
+      role="search"
+      action={base + "/suche/"}
+      data-index={base + "/search-index.json"}
+    >
+      <label for="suchbegriff">Suchbegriff</label>
+      <div class="search-controls">
+        <input
+          id="suchbegriff"
+          name="q"
+          type="search"
+          placeholder="z. B. Schnuppertraining"
+          required
+        />
+        <button class="button dark" type="submit">
+          Suchen
+        </button>
+      </div>
+    </form>
+    <noscript>
+      <p>Für die Suche muss JavaScript aktiviert sein.</p>
+    </noscript>
+    <p id="suchstatus" role="status"></p>
+    <ul class="search-results" id="suchergebnisse"></ul>
+  </section>
+</Layout>
+
+<script>
+  interface SearchPage {
+    url: string;
+    title: string;
+    headings: string;
+    body: string;
+  }
+
+  const form = document.querySelector<HTMLFormElement>("form[data-index]")!;
+  const input = document.querySelector<HTMLInputElement>("#suchbegriff")!;
+  const status = document.querySelector("#suchstatus")!;
+  const results = document.querySelector("#suchergebnisse")!;
+
+  function normalize(value: string) {
+    return value
+      .toLocaleLowerCase("de")
+      .replace(/ß/g, "ss")
+      .normalize("NFD")
+      .replace(/\p{M}/gu, "");
+  }
+
+  function excerpt(body: string, terms: string[]) {
+    const firstMatch = body
+      .split(" ")
+      .findIndex((word) =>
+        terms.some((term) => normalize(word).includes(term)),
+      );
+    const words = body.split(" ");
+    const start = Math.max(0, firstMatch - 8);
+    const end = start + 30;
+    return (
+      (start ? "… " : "") +
+      words.slice(start, end).join(" ") +
+      (end < words.length ? " …" : "")
+    );
+  }
+
+  async function search() {
+    input.value = new URLSearchParams(location.search).get("q") ?? "";
+    const terms = [...new Set(normalize(input.value).match(/[\p{L}\p{N}]+/gu))];
+    if (!terms.length) {
+      if (input.value)
+        status.textContent =
+          "Gib einen Suchbegriff mit Buchstaben oder Zahlen ein.";
+      return;
+    }
+
+    status.textContent = "Suche läuft …";
+    try {
+      const response = await fetch(form.dataset.index!);
+      if (!response.ok) throw new Error("Suchindex fehlt");
+      const pages: SearchPage[] = await response.json();
+      const matches = pages
+        .map((page) => {
+          const title = normalize(page.title);
+          const headings = normalize(page.headings);
+          const body = normalize(page.body);
+          const scores = terms.map((term) => {
+            if (title.includes(term)) return 5;
+            if (headings.includes(term)) return 3;
+            return body.includes(term) ? 1 : 0;
+          });
+          return {
+            page,
+            score: scores.every(Boolean)
+              ? scores.reduce((sum, score) => sum + score, 0)
+              : 0,
+          };
+        })
+        .filter(({ score }) => score > 0)
+        .sort((a, b) => b.score - a.score);
+
+      for (const { page } of matches) {
+        const item = document.createElement("li");
+        const link = document.createElement("a");
+        link.href = page.url;
+        link.textContent = page.title;
+        const description = document.createElement("p");
+        description.textContent = excerpt(page.body, terms);
+        item.append(link, description);
+        results.append(item);
+      }
+
+      status.textContent =
+        matches.length === 0
+          ? "Keine Treffer. Versuche einen anderen Suchbegriff."
+          : matches.length === 1
+            ? "1 Treffer"
+            : `${matches.length} Treffer`;
+    } catch {
+      status.textContent =
+        "Die Suche ist gerade nicht verfügbar. Bitte versuche es erneut.";
+    }
+  }
+
+  void search();
+</script>
