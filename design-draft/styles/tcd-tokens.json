@@ -1,6 +1,6 @@
 {
   "brand": "TC Dettenhausen",
-  "version": "Entwurf 1.0",
+  "version": "Entwurf 1.1",
   "fonts": {
     "display": {
       "family": "Barlow Condensed",
@@ -30,7 +30,8 @@
     "clay": {
       "hex": "#D86A44",
       "rgb": "216, 106, 68",
-      "cmyk": "0, 51, 69, 15"
+      "cmyk": "0, 51, 69, 15",
+      "usage": "Punktueller Akzent für Hinweise und Buchungsaktionen; nicht als Ersatz für die grüne Farbwelt."
     },
     "ink": { "hex": "#17332A", "rgb": "23, 51, 42", "cmyk": "55, 0, 18, 80" },
     "mist": { "hex": "#EAF2EC", "rgb": "234, 242, 236", "cmyk": "3, 0, 2, 5" },

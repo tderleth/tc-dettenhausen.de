@@ -2,6 +2,7 @@
 <html lang="de">
   <head>
     <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>TC Dettenhausen · Designleitfaden</title>
     <style>
       @page {
@@ -14,17 +15,15 @@
       body {
         margin: 0;
         font:
-          15px/1.5 Arial,
+          clamp(15px, 1.2vw, 18px) / 1.5 Arial,
           sans-serif;
         color: #17332a;
       }
       .page {
-        width: 210mm;
-        height: 297mm;
-        padding: 20mm;
+        width: 100%;
+        min-height: 100svh;
+        padding: clamp(32px, 5vw, 80px);
         position: relative;
-        page-break-after: always;
-        overflow: hidden;
       }
       .green {
         background: #0b5d43;
@@ -60,10 +59,8 @@
         color: #c9f24a;
       }
       .foot {
-        position: absolute;
-        bottom: 12mm;
-        left: 20mm;
-        font-size: 11px;
+        margin-top: 48px;
+        font-size: 12px;
         opacity: 0.7;
       }
       .row {
@@ -97,6 +94,9 @@
       .logo {
         width: 180px;
       }
+      .logo-variants {
+        margin: 32px 0 !important;
+      }
       .sample {
         width: 100%;
         border: 1px solid #d1dfd5;
@@ -125,6 +125,81 @@
       img {
         max-width: 100%;
       }
+      @media print {
+        body {
+          font-size: 15px;
+        }
+        .page {
+          width: 210mm;
+          height: 297mm;
+          min-height: 0;
+          padding: 20mm;
+          page-break-after: always;
+          overflow: hidden;
+        }
+        .foot {
+          position: absolute;
+          bottom: 12mm;
+          left: 20mm;
+          margin-top: 0;
+          font-size: 11px;
+        }
+      }
+      @media screen and (max-width: 760px) {
+        body {
+          font-size: 16px;
+        }
+        .page {
+          padding: 32px 20px 56px;
+        }
+        h1 {
+          font-size: clamp(42px, 13vw, 57px);
+        }
+        h2 {
+          font-size: clamp(32px, 10vw, 39px);
+        }
+        h3 {
+          font-size: 20px;
+        }
+        .hero-copy {
+          margin-top: 56px !important;
+        }
+        .row {
+          flex-direction: column;
+          gap: 24px;
+        }
+        .foot {
+          margin-top: 40px;
+          font-size: 12px;
+        }
+        .swatches {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+        .swatch {
+          min-height: 115px;
+          height: auto;
+        }
+        table {
+          display: block;
+          overflow-x: auto;
+          white-space: nowrap;
+        }
+        .communication-poster {
+          width: 100% !important;
+        }
+      }
+      @media screen and (max-width: 420px) {
+        .page {
+          padding-inline: 16px;
+        }
+        .swatches {
+          grid-template-columns: 1fr;
+        }
+        .tag {
+          font-size: 11px;
+          letter-spacing: 0.12em;
+        }
+      }
     </style>
   </head>
   <body>
@@ -135,7 +210,7 @@
         src="assets/logo-original-weiss.svg"
         alt="TC Dettenhausen Logo"
       />
-      <div style="margin-top: 80px">
+      <div class="hero-copy" style="margin-top: 80px">
         <h1>Tennis.<br />Team.<br />Dettenhausen.</h1>
         <div class="rule"></div>
         <p style="font-size: 21px; max-width: 450px">
@@ -148,9 +223,10 @@
       <div class="tag">01 · Identität</div>
       <h2>Vertraut.<br />Offen. Sportlich.</h2>
       <p>
-        Das bekannte TCD-Monogramm bleibt das Herzstück. Dunkles Grün verbindet
-        den Verein mit seiner Umgebung; ein helles Ballgrün bringt Bewegung und
-        Jugend in den Auftritt.
+        Das bekannte TCD-Monogramm bleibt das Herzstück. Die Kombination aus
+        dunklem Grün und hellem Ballgrün ist die bevorzugte Farbwelt: Sie
+        verbindet den Verein mit seiner Umgebung und bringt Bewegung und Jugend
+        in den Auftritt.
       </p>
       <div class="row" style="margin-top: 36px">
         <div class="col box">
@@ -169,20 +245,12 @@
           </p>
         </div>
       </div>
-      <div style="margin-top: 55px">
-        <h3>Grafisches Motiv</h3>
-        <p>
-          Der Kreis mit den beiden gegenläufigen Bögen ist eine abstrahierte
-          Tennisballnaht. Er ist ein ergänzendes Hintergrundmotiv und kein
-          zweites Vereinslogo.
-        </p>
-      </div>
       <div class="foot">Entwurf · 02</div>
     </section>
     <section class="page">
       <div class="tag">02 · Logo</div>
       <h2>Das Vereinszeichen.</h2>
-      <div class="row" style="align-items: center; margin: 45px 0">
+      <div class="row logo-variants" style="align-items: center; margin: 45px 0">
         <div class="col">
           <img
             style="width: 220px"
@@ -253,6 +321,11 @@
       <p class="caption">
         CMYK-Werte sind rechnerische Richtwerte; für den Druck anhand von Profil
         und Papier abstimmen.
+      </p>
+      <p>
+        <b>Farbprinzip.</b> Platzgrün, Tiefgrün und Ballgrün prägen den Auftritt.
+        Sandrot wird nur punktuell als Akzent eingesetzt, zum Beispiel für
+        Buchungen oder wichtige Hinweise; es ersetzt nicht die grüne Farbwelt.
       </p>
       <h3 style="margin-top: 30px">Typografie</h3>
       <p>
@@ -339,7 +412,7 @@
     </section>
     <section class="page">
       <div class="tag">05 · Kommunikation</div>
-      <h2>Vom Feed an den Zaun.</h2>
+      <h2>Vom Feed ins Clubleben.</h2>
       <div class="row">
         <div class="col">
           <img
@@ -354,7 +427,7 @@
         </div>
         <div class="col">
           <img
-            class="sample"
+            class="sample communication-poster"
             style="width: 75%"
             src="applications/aushang.svg"
             alt="Aushang Entwurf"
@@ -367,8 +440,9 @@
       </div>
       <p style="margin-top: 25px">
         Termine und Angebote in den Beispielen sind Platzhalter. Vereinsfotos
-        nur mit passenden Nutzungsrechten verwenden. Alle SVG-, HTML- und
-        CSS-Dateien bleiben editierbar.
+        nur mit passenden Nutzungsrechten verwenden. Die Kommunikationsbeispiele
+        verwenden kein zusätzliches Emblem. Alle SVG-, HTML- und CSS-Dateien
+        bleiben editierbar.
       </p>
       <div class="foot">Entwurf · 06</div>
     </section>
